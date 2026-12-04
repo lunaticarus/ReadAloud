@@ -1502,13 +1502,25 @@ async function showChunk() {
 
     DOM.translationText.innerText = "";
     DOM.translationText.style.display = "block";
-    
+
+    const cacheKey = `readaloud_tr_${encodeURIComponent(text)}`;
+    const cachedTr = localStorage.getItem(cacheKey);
+
+    if (cachedTr) {
+        DOM.translationText.innerText = cachedTr;
+        return;
+    }
+
     try {
         const res = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|zh-TW`, {}, 4000);
         const d = await res.json();
-        if (d.responseData && d.responseData.translatedText) {
-            DOM.translationText.innerText = d.responseData.translatedText;
+        const tr = d.responseData && d.responseData.translatedText ? d.responseData.translatedText.trim() : "";
+
+        if (tr && !tr.toUpperCase().startsWith("MYMEMORY WARNING")) {
+            localStorage.setItem(cacheKey, tr);
+            DOM.translationText.innerText = tr;
         } else {
+            Debug.log("MyMemory daily quota reached or warning returned; hiding translation.", "warn");
             DOM.translationText.style.display = "none";
         }
     } catch (e) {
@@ -1808,7 +1820,7 @@ function setBtnLoading(id, spin, load, text) {
 }
 </script>
 
-<div id="appVersion" aria-hidden="true">v3.6 | Liquid Glass (Newline Splitting)</div>
+<div id="appVersion" aria-hidden="true">v3.7 | Liquid Glass (Quota Warning Guard & Cache)</div>
 
 </body>
 </html>
