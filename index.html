@@ -15,15 +15,15 @@
 --radius-container:20px;--radius-element:12px;--radius-full:9999px;
 --sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100vw;min-height:100vh}
+html,body{width:100%;min-height:100vh;min-height:100dvh}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 background-color:#1f1c2c;color:var(--text-main);
-padding:calc(96px + var(--sat)) 20px calc(70px + var(--sab)) 20px;
+padding:calc(96px + var(--sat)) 20px calc(24px + var(--sab)) 20px;
 display:flex;flex-direction:column;align-items:center;-webkit-font-smoothing:antialiased;
 overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;top:0;left:0;width:100vw;height:100vh;
+body::before{content:"";position:fixed;inset:0;height:100dvh;
 background:linear-gradient(135deg,#1f1c2c 0%,#928dab 50%,#2c3e50 100%);z-index:-2;pointer-events:none;transform:translateZ(0)}
-#liquidCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.75;transform:translateZ(0)}
+#liquidCanvas{position:fixed;inset:0;width:100%;height:100dvh;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.75;transform:translateZ(0)}
 header{position:fixed;top:calc(16px + var(--sat));left:50%;transform:translateX(-50%) translateZ(0);
 width:calc(100% - 32px);max-width:760px;height:64px;background:var(--glass-bg-primary);
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--glass-border-light);
@@ -109,7 +109,7 @@ border-radius:var(--radius-element);padding:15px;margin-top:15px;font-size:13px;
 #supportBanner{display:none;background:rgba(255,159,10,.18);border:1px solid rgba(255,159,10,.55);
 border-radius:var(--radius-element);padding:12px 16px;margin-bottom:12px;font-size:13px;line-height:1.5;color:var(--text-main)}
 .remember-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-sub);margin:2px 0 14px;cursor:pointer}
-.remember-row input{width:auto;margin:0;accent-color:var(--accent-blue)}
+.remember-row input{width:20px;height:20px;flex:0 0 auto;margin:0;padding:0;accent-color:var(--accent-blue)}
 #debugPanel{position:fixed;bottom:0;left:0;right:0;background:rgba(15,15,25,.85);backdrop-filter:blur(16px);
 -webkit-backdrop-filter:blur(16px);color:var(--text-main);font-family:SFMono-Regular,Menlo,Monaco,monospace;
 font-size:11px;z-index:9999;transition:height .3s cubic-bezier(.16,1,.3,1);padding-bottom:var(--sab);
@@ -1460,6 +1460,6 @@ function setBtnLoading(id, spinId, load, text) {
   }
 }
 </script>
-<div id="appVersion" aria-hidden="true">v3.8 | Liquid Glass</div>
+<div id="appVersion" aria-hidden="true">v3.8.1 | Liquid Glass</div>
 </body>
 </html>
